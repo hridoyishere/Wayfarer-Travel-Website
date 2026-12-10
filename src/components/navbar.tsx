@@ -1,7 +1,24 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Compass, Search, UserRound } from "lucide-react";
+import { AUTH_CHANGE_EVENT, readStoredAuth, type AuthUser } from "@/lib/auth";
 
 export function Navbar() {
+  const [user, setUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    const syncUser = () => setUser(readStoredAuth()?.user ?? null);
+    syncUser();
+    window.addEventListener(AUTH_CHANGE_EVENT, syncUser);
+    window.addEventListener("storage", syncUser);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
+
   return (
     <header className="site-header">
       <div className="container nav-inner">
@@ -16,7 +33,9 @@ export function Navbar() {
         </nav>
         <div className="nav-actions">
           <Link className="nav-search" href="/search"><Search size={17} /> <span>Search trips</span></Link>
-          <Link className="profile-link" href="/profile" aria-label="View demo profile"><UserRound size={18} /><span>Sam</span></Link>
+          <Link className="profile-link" href="/profile" aria-label={user ? `View ${user.name}'s profile` : "Log in or register"}>
+            <UserRound size={18} /><span>{user?.name ?? "Profile"}</span>
+          </Link>
         </div>
       </div>
     </header>
