@@ -21,6 +21,11 @@ import {
 
 type AuthMode = "login" | "register";
 
+const apiBaseUrl = (process.env.API_URL ?? "http://localhost:5000/api").replace(
+  /\/$/,
+  "",
+);
+
 export default function ProfilePage() {
   const [auth, setAuth] = useState<StoredAuth | null>(null);
   const [mode, setMode] = useState<AuthMode>("login");
@@ -57,8 +62,8 @@ export default function ProfilePage() {
     try {
       const response = await fetch(
         mode === "login"
-          ? "http://localhost:5000/api/login/user"
-          : "http://localhost:5000/api/create/user",
+          ? `${apiBaseUrl}/login/user`
+          : `${apiBaseUrl}/create/user`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
