@@ -1,4 +1,5 @@
 export type Destination = {
+  _id: string;
   slug: string;
   name: string;
   region: string;
