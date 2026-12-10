@@ -117,7 +117,7 @@ export default async function HomePage() {
               that feels like you.
             </p>
           </div>
-          <div className="styles-grid">
+          <div className="styles-grid" >
             {travelStyles.map((style, index) => (
               <StyleCard key={style.title} style={style} index={index} />
             ))}
