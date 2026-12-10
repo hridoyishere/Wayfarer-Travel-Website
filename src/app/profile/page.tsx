@@ -21,10 +21,9 @@ import {
 
 type AuthMode = "login" | "register";
 
-const apiBaseUrl = (process.env.API_URL ?? "http://localhost:5000/api").replace(
-  /\/$/,
-  "",
-);
+const apiBaseUrl = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
+).replace(/\/$/, "");
 
 export default function ProfilePage() {
   const [auth, setAuth] = useState<StoredAuth | null>(null);
